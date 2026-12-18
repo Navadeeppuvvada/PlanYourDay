@@ -1,0 +1,311 @@
+.habit-form {
+    display: flex;
+    gap: 14px;
+    margin-bottom: 24px;
+}
+
+.habit-row {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+
+    padding: 22px 12px;
+
+    border-bottom: 1px solid var(--border);
+
+    transition: background 0.25s ease;
+}
+
+.habit-row:hover {
+    background: #8875ff08;
+}
+
+.habit-row:last-child {
+    border-bottom: none;
+}
+
+.habit-completed {
+    background: #10b98108;
+}
+
+.habit-check {
+    color: var(--muted);
+    flex-shrink: 0;
+}
+
+.habit-check:hover {
+    color: #10b981;
+    transform: scale(1.12);
+}
+
+.habit-information {
+    flex: 1;
+    min-width: 0;
+}
+
+.habit-information h3 {
+    font-size: 16px;
+    font-weight: 600;
+
+    margin-bottom: 10px;
+
+    overflow-wrap: anywhere;
+}
+
+.habit-details {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+
+    gap: 18px;
+}
+
+.habit-details span {
+    display: flex;
+    align-items: center;
+
+    gap: 6px;
+
+    font-size: 13px;
+
+    color: var(--muted);
+}
+
+.habit-history-button {
+    display: flex;
+    align-items: center;
+
+    gap: 8px;
+
+    padding: 10px 15px;
+
+    border-radius: 11px;
+
+    background: #8875ff15;
+    color: var(--accent);
+
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.habit-history-button:hover {
+    background: #8875ff30;
+}
+
+
+/* MONTHLY CALENDAR */
+
+.habit-calendar {
+    margin-top: 28px;
+}
+
+.habit-calendar .filter-select {
+    max-width: 100%;
+}
+
+.calendar-navigation {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    margin: 28px 0 20px;
+}
+
+.calendar-navigation h3 {
+    font-size: 20px;
+    font-weight: 600;
+}
+
+.monthly-summary {
+    text-align: center;
+    margin-bottom: 24px;
+}
+
+.habit-calendar-grid {
+    display: grid;
+
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+
+    gap: 12px;
+}
+
+.weekday-label {
+    text-align: center;
+
+    padding: 12px 0;
+
+    font-size: 13px;
+    font-weight: 600;
+
+    color: var(--muted);
+}
+
+.habit-day {
+    display: grid;
+    place-items: center;
+
+    min-height: 68px;
+
+    border-radius: 14px;
+
+    background: var(--input);
+
+    border: 1px solid var(--border);
+
+    font-size: 15px;
+
+    font-weight: 500;
+
+    transition: transform 0.2s;
+}
+
+.habit-day:hover {
+    transform: translateY(-3px);
+}
+
+.day-completed {
+    background: #10b98125;
+
+    border-color: #10b98160;
+
+    color: #34d399;
+
+    font-weight: 700;
+}
+
+.day-missed {
+    background: #ef444410;
+
+    border-color: #ef444435;
+
+    color: #f87171;
+}
+
+.day-unavailable {
+    opacity: 0.35;
+}
+
+.day-today {
+    outline: 2px solid var(--accent);
+
+    outline-offset: 2px;
+}
+
+.light .day-completed {
+    color: #047857;
+}
+
+.light .day-missed {
+    color: #b91c1c;
+}
+
+
+/* CALENDAR LEGEND */
+
+.calendar-legend {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+
+    gap: 24px;
+
+    margin-top: 28px;
+}
+
+.calendar-legend span {
+    display: flex;
+    align-items: center;
+
+    gap: 8px;
+
+    font-size: 13px;
+
+    color: var(--muted);
+}
+
+.calendar-legend i {
+    display: block;
+
+    width: 12px;
+    height: 12px;
+
+    border-radius: 4px;
+}
+
+.legend-completed {
+    background: #10b981;
+}
+
+.legend-missed {
+    background: #ef4444;
+}
+
+.legend-today {
+    background: var(--accent);
+}
+
+
+/* MOBILE RESPONSIVENESS */
+
+@media (max-width: 650px) {
+
+    .habit-form {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .habit-row {
+        gap: 12px;
+        padding: 18px 4px;
+    }
+
+    .habit-information h3 {
+        font-size: 15px;
+    }
+
+    .habit-details {
+        gap: 10px;
+    }
+
+    .habit-details span {
+        font-size: 11px;
+    }
+
+    .habit-history-button {
+        padding: 9px;
+    }
+
+    .habit-history-button span {
+        display: none;
+    }
+
+    .habit-calendar-grid {
+        gap: 6px;
+    }
+
+    .habit-day {
+        min-height: 42px;
+
+        border-radius: 9px;
+
+        font-size: 13px;
+    }
+
+    .weekday-label {
+        font-size: 11px;
+    }
+
+    .calendar-navigation h3 {
+        font-size: 17px;
+    }
+
+    .calendar-legend {
+        gap: 14px;
+    }
+
+    .calendar-legend span {
+        font-size: 11px;
+    }
+
+}

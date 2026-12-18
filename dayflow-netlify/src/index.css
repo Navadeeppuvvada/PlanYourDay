@@ -1,0 +1,8 @@
+:root {
+  font: 15px/1.4 'Segoe UI', system-ui, sans-serif;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+body { margin: 0; }
+#root { min-height: 100svh; }
+h1, h2, h3 { line-height: 1.22; letter-spacing: -.025em; }

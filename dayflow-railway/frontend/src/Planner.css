@@ -1,0 +1,302 @@
+/* DayFlow — common layout, loaded after component defaults */
+.workspace {
+  --sidebar-width: 222px;
+  --space: clamp(12px, 1.15vw, 18px);
+  --tint: color-mix(in srgb, var(--accent) 10%, transparent);
+  --lift: 0 2px 5px #0b153606, 0 6px 22px #0b153604;
+  --curve: 16px;
+  font-variant-numeric: tabular-nums;
+  accent-color: var(--accent);
+}
+.workspace.light { color-scheme: light; --background: #f4f6fb; --accent: #6045cc; }
+.workspace.dark { color-scheme: dark; --background: #0e1120; --surface: #181c2e; --accent: #ac9aff; }
+.workspace.compact { --sidebar-width: 74px; }
+.workspace .container {
+  margin: 0 auto;
+  padding: 16px clamp(18px, 2.1vw, 34px) 28px;
+  align-self: start;
+}
+.workspace .sidebar { padding: 18px 12px 14px; scrollbar-width: thin; }
+.workspace .sidebar-header { padding: 0 10px; margin-bottom: 24px; }
+.workspace .brand { gap: 10px; font-size: 23px; font-weight: 750; }
+.workspace .brand svg { background: var(--tint); padding: 5px; width: 35px; height: 35px; border-radius: 11px; }
+.workspace .sidebar-label { margin: 0 12px 9px; font-size: 10px; }
+.workspace .sidebar-nav { gap: 4px; }
+.workspace .nav-item, .workspace :is(.logout-button,.collapse-button) {
+  min-height: 42px; padding: 10px 12px; gap: 11px; border-radius: 10px; font-size: 14px;
+}
+.workspace .nav-item svg { width: 19px; height: 19px; }
+.workspace .nav-item.active { font-weight: 650; }
+.workspace .sidebar-footer { padding-top: 16px; }
+.workspace :is(.logout-button,.collapse-button) { margin: 0 0 4px; }
+.workspace .profile { padding: 12px 4px 0; gap: 9px; margin-top: 8px; }
+.profile .avatar { flex-shrink: 0; width: 36px; height: 36px; border-radius: 50%; }
+.profile .sidebar-text { min-width: 0; }
+.profile :is(h4,p) { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.workspace .topbar { margin: 0 0 var(--space); padding: 0 0 13px; gap: 10px; }
+.workspace .topbar-actions { gap: 9px; }
+.workspace .topbar-left { min-width: 0; }
+.workspace .topbar-left h1 { font-size: 21px; line-height: 1.15; }
+.workspace :is(.theme-button,.df-icon-button,.mobile-menu) { width: 38px; height: 38px; border-radius: 11px; }
+.workspace :is(.add-button,.today-button,.cancel-button,.df-command-trigger) { min-height: 38px; padding: 9px 14px; font-size: 13px; border-radius: 10px; }
+.workspace .add-button { box-shadow: 0 3px 10px var(--tint); }
+.workspace .df-command-trigger { height: 38px; }
+.workspace .df-command-results button { padding: 10px 12px; }
+.workspace :is(.task-panel,.df-panel,.card,.settings-panel,.analytics-panel,.kanban-column,.modal-box,.notification-dropdown) {
+  border-radius: var(--curve); box-shadow: var(--lift); min-width: 0;
+}
+.workspace :is(.card,.task-panel,.df-panel,.settings-panel,.analytics-panel,.modal-box) { padding: var(--space); }
+.workspace :is(.stats,.focus-stats,.analytics-grid,.settings-form,.settings-grid,.settings-themes,.kanban-board,.kanban-cards,.week-grid,.filter-bar,.habit-form) { gap: var(--space); }
+.workspace :is(.stats,.focus-stats,.analytics-panel,.board-summary,.settings-form,.panel-heading,.filter-bar,.habit-form,.settings-heading,.modal-header,.df-section-heading,.chart-heading) { margin-bottom: var(--space); }
+.workspace .card h2 { margin: 6px 0 2px; font-size: clamp(21px,2vw,27px); }
+.workspace .card:hover { transform: translateY(-2px); }
+.workspace :is(.panel-heading,.settings-heading,.chart-heading,.df-section-heading) h2 { font-size: 17px; margin: 0; }
+.workspace .empty { padding: 22px 8px; text-align: center; }
+.workspace .empty h3 { margin: 6px 0 3px; font-size: 16px; }
+
+/* Daily summary */
+.premium-dashboard { gap: var(--space); padding: 0; }
+.df-hero { min-height: 0; padding: 20px 26px; gap: 14px; border-radius: 19px; box-shadow: var(--lift);
+  background: linear-gradient(107deg,var(--hero-end) 0%,var(--hero-start) 56%,color-mix(in srgb,var(--hero-start) 46%,#ffc4ae)); }
+.df-hero::before,.df-hero::after { display: none; }
+.df-landscape { position: absolute; z-index: -1; height: 100%; width: min(640px, 70%); right: 0; top: 0; mask-image: linear-gradient(90deg,transparent,#000 45%); }
+.df-hero-badge { font-size: 12px; letter-spacing: .3px; font-weight: 550; }
+.df-hero h1 { margin: 7px 0 3px; font-size: clamp(23px,2.2vw,32px); letter-spacing: -.035em; }
+.df-hero p { font-size: 14px; line-height: 1.4; }
+.df-hero-actions { margin-top: 13px; gap: 9px; }
+.df-hero-actions button { padding: 9px 14px; border-radius: 10px; font-size: 13px; gap: 7px; }
+.df-hero-progress { margin-right: 1%; gap: 5px; }
+.df-large-ring { width: 105px; height: 105px; box-shadow: 0 4px 20px #100b4126; }
+.df-large-ring-inner { width: 93px; height: 93px; gap: 0; }
+.df-large-ring-inner strong { font-size: 25px; }
+.df-large-ring-inner span { font-size: 11px; }
+.df-hero-progress p { font-size: 12px; color: white; text-shadow: 0 1px 3px #19102f; }
+.df-overview-title { margin: 0; flex-wrap: wrap; gap: 6px; }
+.df-overview-title h2 { font-size: 19px; margin: 0; }
+.df-date-tools { display: flex; align-items: center; padding: 2px; background: var(--surface); border: 1px solid var(--border); border-radius: 10px; }
+.df-date-tools button { border-radius: 8px; font-size: 13px; height: 30px; padding: 0 8px; }
+.df-date-tools button:hover { color: var(--accent); background: var(--tint); }
+.df-date-tools input { font: inherit; font-size: 13px; background: transparent; border: none; padding: 4px; }
+.df-stat-grid { gap: 10px; grid-template-columns: repeat(4,minmax(0,1fr)); }
+.df-stat-card {
+  display: grid; grid-template-columns: auto minmax(0,1fr); align-items: center;
+  padding: 12px 14px; gap: 1px 12px; border-radius: 14px; min-width: 0; box-shadow: var(--lift);
+}
+.df-stat-card:hover,.df-stat-card[aria-pressed=true] { border-color: color-mix(in srgb,var(--stat-color) 65%,var(--border)); transform: none; }
+.df-stat-card:hover { transform: translateY(-2px); }
+.df-stat-card .df-stat-icon { grid-row: span 2; width: 39px; height: 39px; border-radius: 12px; }
+.df-stat-card h3 { margin: 0; font-size: 23px; line-height: 1.15; }
+.df-stat-card strong { font-size: 13px; color: var(--muted); font-weight: 550; }
+.df-dashboard-grid,.df-left-column,.df-right-column { gap: var(--space); min-width: 0; }
+.df-dashboard-grid { align-items: start; }
+.df-section-heading p { margin-top: 3px; }
+.df-task-tabs { padding: 4px; margin-bottom: 5px; }
+.df-task-tabs button { padding: 8px 4px; }
+.df-view-all { padding: 11px 0 0; margin: 0; }
+.df-overdue,.df-deadline { padding-block: 10px; }
+.df-goal-info { margin: 10px 0; }
+.df-goal-message { margin-top: 9px; }
+.df-goal-track { height: 7px; }
+.df-calendar-header { margin-bottom: 12px; }
+.df-calendar { gap: 3px; }
+.df-weekday { padding-bottom: 4px; }
+.df-calendar-day { width: 100%; height: 32px; aspect-ratio: auto; font-size: 13px; }
+.df-quick-actions { gap: 8px; }
+.df-quick-actions button { flex-direction: row; gap: 7px; padding: 12px 4px; border-radius: 11px; }
+.df-quick-actions svg { width: 18px; height: 18px; }
+.df-deadline h4 { overflow-wrap: anywhere; }
+.df-deadline p { margin-top: 2px; }
+.skeleton-banner { height: 174px; }
+.skeleton-stat { height: 70px; }
+
+/* Tasks, filters and planner */
+.workspace .task { padding: 11px 2px; gap: 10px; transition: background .18s; }
+.workspace .task:hover { background: color-mix(in srgb,var(--accent) 4%,transparent); }
+.task-info { min-width: 0; overflow-wrap: anywhere; }
+.workspace .task-info h3 { margin: 0; font-size: 15px; font-weight: 600; }
+.task .task-description { margin: 4px 0; line-height: 1.4; }
+.task .task-meta { margin-top: 5px; gap: 5px 10px; }
+.workspace .task-meta .category-label,.workspace .priority { padding: 3px 8px; border-radius: 7px; font-size: 11px; }
+.workspace .task :is(.edit-button,.delete,.check) { min-width: 30px; height: 32px; border-radius: 8px; }
+.task :is(.edit-button,.check):hover { background: var(--tint); }
+.task .delete:hover { background: #ef44441a; }
+.check[aria-pressed=true] svg { animation: check-in .28s ease-out; }
+@keyframes check-in { 0% { transform: scale(.8); } 60% { transform: scale(1.16); } }
+.workspace .week-grid { margin: 14px 0 20px; }
+.workspace .week-day { padding: 12px 3px; gap: 6px; border-radius: 12px; }
+.workspace .week-day strong { font-size: 21px; }
+.workspace .week-day[aria-pressed=true] { box-shadow: 0 4px 14px var(--tint); }
+.workspace .kanban-column { min-height: 0; padding: 13px; }
+.workspace .kanban-card { padding: 13px; border-radius: 12px; }
+.workspace .kanban-card :is(.kanban-description,.kanban-card-header,.kanban-deadline) { margin-bottom: 8px; }
+.workspace .column-header { margin-bottom: 12px; }
+.workspace .empty-column { min-height: 108px; }
+.workspace :is(.habit-row,.session-row) { padding: 12px 5px; gap: 12px; }
+.habit-information h3 { margin-bottom: 5px; }
+.workspace .habit-details { gap: 8px; }
+.workspace .habit-calendar { margin-top: 16px; }
+
+/* Focus, preferences, dialogs and account screens */
+.workspace .focus-room:not(:fullscreen) { min-height: 0; padding: 18px; gap: 16px; border-radius: var(--curve); }
+.focus-room:not(:fullscreen) .focus-ring { width: min(235px,68vw); }
+.focus-room:not(:fullscreen) .focus-ring-inner { gap: 6px; }
+.focus-room:not(:fullscreen) .focus-ring-inner h2 { font-size: 44px; }
+.focus-room:not(:fullscreen) .focus-modes { margin: 0; }
+.focus-room:not(:fullscreen) .focus-toolbar { top: 18px; right: 18px; gap: 6px; }
+.focus-room .focus-modes button { padding: 10px 14px; }
+.workspace .focus-history { margin-top: var(--space); }
+.workspace .chart-container { height: clamp(220px,31vh,285px); }
+.workspace :is(.profile-preview,.avatar-options,.settings-grid) { margin-bottom: 14px; }
+.workspace .settings-field { gap: 6px; }
+.workspace .security-panel { margin-top: var(--space); }
+.workspace .modal-box { padding: 21px; max-height: 94dvh; }
+.workspace .modal-form { gap: 13px; }
+.workspace .modal-form label { gap: 5px; font-size: 13px; }
+.workspace :is(.modal-form,.settings-field,.habit-form,.search-box) :is(input,textarea,select),
+.workspace .filter-select { padding-block: 10px; border-radius: 10px; }
+.workspace :is(input,select,textarea):focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--tint); }
+.workspace .notification-header,.workspace .notification-item { padding: 13px 16px; }
+.workspace .notification-list { max-height: min(380px,45dvh); }
+.workspace .notification-empty { padding-block: 24px; }
+.auth-page { padding: clamp(12px,3vw,30px); color-scheme: dark; }
+.auth-container { max-width: 980px; min-height: 0; border-radius: 22px; }
+.auth-intro,.auth-form-section { padding: clamp(22px,3.4vw,44px); gap: 24px; }
+.auth-intro { background: radial-gradient(ellipse at 90% 10%,#8568ff50,transparent 58%),linear-gradient(145deg,#261d54,#171831); }
+.auth-intro h1 { font-size: clamp(33px,3.4vw,48px); line-height: 1.13; }
+.auth-benefits { margin-top: 22px; gap: 12px; }
+.auth-form { gap: 16px; }
+.auth-form-box .auth-subtitle { margin: 8px 0 20px; }
+.auth-input input { padding-block: 13px; }
+.auth-submit { padding: 13px; }
+.auth-switch { margin-top: 19px; }
+.auth-mobile-logo { margin-bottom: 24px; }
+.auth-input:focus-within { box-shadow: 0 0 0 3px #977aff24; }
+.auth-page :focus-visible { outline-color: #bbaaff; }
+@media (min-width: 901px) {
+  .workspace.compact .sidebar :is(.nav-item,.sidebar-header,.logout-button,.collapse-button,.profile) {
+    padding-inline: 0; justify-content: center;
+  }
+}
+@media (min-width: 800px) {
+  .df-dashboard-grid { grid-template-columns: minmax(0,1fr) clamp(278px,28%,345px); }
+  .df-right-column { display: flex; flex-direction: column; }
+}
+@media (max-width: 1050px) {
+  .df-stat-card { padding: 10px; column-gap: 7px; }
+  .df-stat-card .df-stat-icon { width: 32px; height: 34px; }
+  .df-stat-card strong { font-size: 12px; }
+  .workspace .df-command-trigger { padding: 10px; }
+}
+@media (max-width: 800px), (min-width: 901px) and (max-width: 1010px) {
+  .focus-room:not(:fullscreen) .focus-toolbar { position: static; align-self: flex-end; }
+}
+@media (max-width: 700px) {
+  .workspace .container { padding: 13px 12px calc(95px + env(safe-area-inset-bottom)); }
+  .workspace .topbar { padding-bottom: 10px; }
+  .workspace .topbar-actions { gap: 6px; }
+  .workspace .topbar-left { gap: 4px; }
+  .workspace .topbar-left h1 { font-size: 16px; }
+  .workspace .topbar .add-button { display: none; }
+  .workspace .mobile-menu { width: 30px; }
+  .workspace .df-mobile-bottom { padding: 9px 6px calc(9px + env(safe-area-inset-bottom)); }
+  .workspace .df-mobile-bottom .df-mobile-add { margin: -18px auto 0; width: 47px; height: 47px; border-radius: 16px; }
+  .premium-dashboard { gap: 11px; }
+  .df-hero { padding: 16px; border-radius: 16px; }
+  .df-hero h1 { font-size: 22px; }
+  .df-hero p { font-size: 13px; }
+  .df-hero-badge { font-size: 11px; }
+  .df-hero-actions button { padding: 9px 12px; }
+  .df-landscape { width: 100%; right: -21%; height: 54%; top: 46%; opacity: .8; }
+  .df-stat-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 8px; }
+  .df-stat-card h3 { font-size: 20px; }
+  .df-stat-card { padding: 8px 10px; gap: 0 9px; }
+  .df-calendar-day { height: 38px; }
+  .workspace .week-grid { gap: 4px; }
+  .workspace .week-day { padding: 9px 0; }
+  .workspace .week-day strong { font-size: 17px; }
+  .workspace .task { gap: 4px 6px; grid-template-columns: 30px minmax(0,1fr) 32px 32px; }
+  .workspace .task > .priority { grid-column: 3 / 5; grid-row: 2; justify-self: center; }
+  .workspace .task .task-info,.workspace .task .check { grid-row: 1 / 3; }
+  .workspace .task .task-info { align-self: center; }
+  .workspace .task { row-gap: 0; }
+  .workspace .task .edit-button,.workspace .task .delete { align-self: end; }
+  .workspace .task .task-meta .priority { grid-row: auto; }
+  .workspace .task-panel { padding: 12px; }
+  .workspace .focus-modes button { padding: 10px 8px; }
+  .workspace .modal-box { padding: 16px; }
+  .workspace .modal-overlay { padding: 10px; }
+  .workspace .modal-actions { margin: 0; gap: 7px; }
+  .workspace .modal-actions button { width: 100%; }
+  .workspace .modal-row { gap: 10px; }
+  .workspace .filter-bar { gap: 8px; }
+  .workspace .notification-dropdown { top: 62px; }
+}
+@media (max-width: 460px) {
+  .df-overview-title h2 { font-size: 16px; }
+  .df-overview-title:has(.df-date-tools button:nth-of-type(3)) h2 { display: none; }
+  .df-date-tools:has(button:nth-of-type(3)) { width: 100%; justify-content: space-between; }
+  .workspace .task-info h3 { font-size: 14px; }
+  .workspace .task-info .task-description { font-size: 12px; }
+  .workspace .df-task-tabs button { font-size: 12px; }
+  .workspace .focus-room:not(:fullscreen) { padding: 12px; }
+  .workspace .focus-modes { gap: 2px; }
+  .workspace .focus-modes button { padding-inline: 6px; }
+  .workspace .focus-controls { gap: 6px; }
+  .workspace .focus-start { min-width: 112px; padding: 13px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .workspace, .workspace *, .auth-page * { animation: none !important; transition: none !important; }
+}
+
+.workspace .analytics-heading { margin-bottom: var(--space); justify-content: flex-end; }
+.workspace .focus-stats { grid-template-columns: repeat(3,minmax(0,1fr)); gap: 10px; }
+.workspace .focus-stats .card { position: relative; padding: 12px; }
+.workspace .focus-stats .card:last-child { grid-column: auto; }
+.workspace .focus-stats .card svg { position: absolute; right: 12px; top: 12px; width: 20px; height: 20px; }
+.workspace .focus-stats h2 { margin: 0 0 3px; font-size: 22px; }
+.workspace .focus-goal { font-size: 12px; color: var(--accent); }
+.workspace .avatar-options { gap: 8px; }
+.workspace .avatar-options button { width: 38px; height: 38px; border-radius: 12px; }
+.workspace .df-command-input input { min-width: 0; }
+@media (max-width: 600px) {
+  .workspace .focus-stats { gap: 6px; }
+  .workspace .focus-stats .card { padding: 9px; }
+  .workspace .focus-stats .card svg { display: none; }
+  .workspace .focus-stats .card h2 { font-size: 18px; }
+  .workspace .focus-stats .card p { font-size: 11px; }
+  .workspace .focus-room:not(:fullscreen) { gap: 12px; }
+  .workspace .avatar-options { display: grid; grid-template-columns: repeat(7,minmax(0,1fr)); gap: 4px; }
+  .workspace .avatar-options button { width: 100%; max-width: 44px; }
+}
+@media (min-width: 701px) and (max-width: 1030px) {
+  .df-landscape { width: 55%; height: auto; top: auto; bottom: 0; }
+}
+
+.workspace .kanban-card h3 { line-height: 1.3; margin-bottom: 6px; overflow-wrap: anywhere; }
+.workspace .kanban-category { padding: 3px 8px; }
+.workspace .kanban-deadline, .workspace .kanban-card-footer { margin-top: 10px; }
+.workspace .kanban-card-footer { padding-top: 8px; gap: 6px; }
+.workspace .status-select { padding: 8px; }
+.workspace .analytics-stat-header { flex-direction: row; align-items: center; gap: 6px; }
+.workspace .analytics-stat-header svg { width: 21px; height: 21px; }
+.workspace .progress-card { gap: 6px; }
+.workspace .progress-card .ring { width: 55px; height: 55px; }
+.workspace .progress-card .ring div { width: 45px; height: 45px; font-size: 13px; }
+.workspace .stats .card p { font-size: 13px; }
+.workspace.light .logout-button { color: #b42336; }
+.workspace .task-meta .priority.medium { color: #eeb246; }
+.workspace:is(.paper,.light) .task-meta .priority.medium { color: #894907; }
+.workspace .df-hero :focus-visible { outline-color: white; }
+.workspace .df-date-tools input:focus-visible { outline: 2px solid var(--accent); }
+.workspace .df-stat-card:focus-visible { outline-offset: 2px; }
+.workspace .df-hero h1 { overflow-wrap: anywhere; }
+@media (max-width: 700px) {
+  .workspace .df-hero-actions .df-secondary-action { background: #1c103c42; }
+  .workspace .df-stat-card:active { background: var(--tint); }
+  .workspace .kanban-card-footer { padding-top: 6px; }
+}
+@media (max-height: 720px) and (min-width: 901px) {
+  .workspace .sidebar-header { margin-bottom: 12px; }
+  .workspace .sidebar-nav { gap: 2px; }
+  .workspace .nav-item { min-height: 36px; padding-block: 8px; }
+}

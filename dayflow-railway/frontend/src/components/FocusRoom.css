@@ -1,0 +1,542 @@
+/* ===================================
+   FOCUS STATISTICS
+=================================== */
+
+.focus-stats {
+    display: grid;
+
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+
+    gap: 20px;
+
+    margin-bottom: 26px;
+}
+
+
+/* ===================================
+   FOCUS ROOM
+=================================== */
+
+.focus-room {
+    position: relative;
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 30px;
+
+    min-height: 620px;
+
+    padding: 42px 25px;
+
+    border-radius: 26px;
+
+    border: 1px solid var(--border);
+
+    background:
+        radial-gradient(
+            circle at center,
+            #8875ff0c,
+            transparent 65%
+        ),
+        var(--surface);
+
+    color: var(--text);
+}
+
+.focus-room:fullscreen {
+    width: 100%;
+
+    height: 100%;
+
+    border: none;
+
+    border-radius: 0;
+
+    background: var(--background);
+
+    overflow-y: auto;
+
+    min-height: 0;
+}
+
+
+/* ===================================
+   TOOLBAR
+=================================== */
+
+.focus-toolbar {
+    position: absolute;
+
+    top: 25px;
+    right: 25px;
+
+    display: flex;
+
+    gap: 12px;
+}
+
+.focus-toolbar button {
+    width: 42px;
+    height: 42px;
+
+    border-radius: 12px;
+
+    background: var(--input);
+
+    color: var(--muted);
+
+    border: 1px solid var(--border);
+}
+
+.focus-toolbar button:hover {
+    color: var(--focus-color);
+
+    border-color: var(--focus-color);
+}
+
+
+/* ===================================
+   TIMER MODES
+=================================== */
+
+.focus-modes {
+    display: flex;
+
+    align-items: center;
+
+    gap: 6px;
+
+    padding: 6px;
+
+    background: var(--input);
+
+    border-radius: 16px;
+
+    margin-top: 20px;
+
+    max-width: 100%;
+}
+
+.focus-modes button {
+    padding: 12px 22px;
+
+    border-radius: 12px;
+
+    font-size: 14px;
+
+    font-weight: 500;
+
+    color: var(--muted);
+
+    transition: 0.25s;
+}
+
+.focus-modes button:hover {
+    color: var(--text);
+}
+
+.focus-modes .active-mode {
+    background: var(--focus-color);
+
+    color: #101422;
+
+    font-weight: 700;
+}
+
+
+/* ===================================
+   CIRCULAR COUNTDOWN
+=================================== */
+
+.focus-ring {
+    width: min(330px, 75vw);
+
+    aspect-ratio: 1;
+
+    border-radius: 50%;
+
+    display: grid;
+
+    place-items: center;
+
+    box-shadow:
+        0 0 70px #8875ff12,
+        0 0 25px #8875ff08;
+
+    flex-shrink: 0;
+}
+
+.focus-ring-inner {
+    width: 94%;
+    height: 94%;
+
+    border-radius: 50%;
+
+    background: var(--surface);
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 14px;
+}
+
+.focus-ring-inner h2 {
+    font-size: clamp(40px, 6vw, 70px);
+
+    letter-spacing: -3px;
+
+    font-weight: 700;
+
+    font-variant-numeric: tabular-nums;
+}
+
+.focus-ring-inner p {
+    font-size: 15px;
+
+    letter-spacing: 1px;
+}
+
+
+/* ===================================
+   TASK SELECTOR
+=================================== */
+
+.focus-task-select {
+    width: min(350px, 100%);
+
+    padding: 15px 18px;
+
+    border-radius: 13px;
+
+    border: 1px solid var(--border);
+
+    background: var(--input);
+
+    color: var(--text);
+
+    font: inherit;
+
+    font-size: 14px;
+
+    cursor: pointer;
+
+    outline: none;
+}
+
+.focus-task-select:focus {
+    border-color: var(--focus-color);
+}
+
+
+/* ===================================
+   TIMER CONTROLS
+=================================== */
+
+.focus-controls {
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 16px;
+}
+
+.focus-start {
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 12px;
+
+    min-width: 175px;
+
+    padding: 17px 30px;
+
+    background: var(--focus-color);
+
+    color: #101422;
+
+    font-size: 16px;
+
+    font-weight: 700;
+
+    border-radius: 16px;
+
+    transition: 0.25s;
+}
+
+.focus-start:hover {
+    transform: translateY(-3px);
+
+    box-shadow: 0 10px 30px #8875ff35;
+}
+
+.focus-reset {
+    width: 56px;
+    height: 56px;
+
+    border-radius: 16px;
+
+    background: var(--input);
+
+    border: 1px solid var(--border);
+
+    color: var(--muted);
+}
+
+.focus-reset:hover {
+    color: var(--focus-color);
+
+    transform: rotate(-30deg);
+}
+
+
+/* ===================================
+   CUSTOM SETTINGS
+=================================== */
+
+.focus-settings {
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 14px;
+
+    flex-wrap: wrap;
+}
+
+.focus-settings input {
+    width: 100px;
+
+    flex: none;
+
+    text-align: center;
+}
+
+.focus-settings span {
+    color: var(--muted);
+
+    font-size: 14px;
+}
+
+.focus-message {
+    color: var(--accent);
+
+    font-weight: 500;
+
+    text-align: center;
+}
+
+
+/* ===================================
+   SYNC STATUS
+=================================== */
+
+.focus-sync {
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    gap: 12px;
+
+    background: #f59e0b15;
+
+    border: 1px solid #f59e0b35;
+
+    padding: 15px 18px;
+
+    border-radius: 14px;
+
+    margin-bottom: 20px;
+
+    font-size: 14px;
+}
+
+.focus-sync button {
+    display: flex;
+
+    align-items: center;
+
+    gap: 8px;
+
+    color: var(--accent);
+}
+
+
+/* ===================================
+   SESSION HISTORY
+=================================== */
+
+.focus-history {
+    margin-top: 28px;
+}
+
+.session-row {
+    display: flex;
+
+    align-items: center;
+
+    gap: 16px;
+
+    padding: 18px 0;
+
+    border-bottom: 1px solid var(--border);
+}
+
+.session-row:last-child {
+    border-bottom: none;
+}
+
+.session-icon {
+    width: 44px;
+    height: 44px;
+
+    display: grid;
+
+    place-items: center;
+
+    flex-shrink: 0;
+
+    border-radius: 13px;
+
+    background: #8875ff18;
+
+    color: var(--accent);
+}
+
+.session-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.session-info h3 {
+    font-size: 15px;
+
+    font-weight: 600;
+
+    margin-bottom: 6px;
+
+    overflow-wrap: anywhere;
+}
+
+.session-info p {
+    font-size: 13px;
+}
+
+.session-duration {
+    padding: 8px 12px;
+
+    border-radius: 9px;
+
+    background: #10b98118;
+
+    color: #34d399;
+
+    font-size: 13px;
+
+    font-weight: 600;
+
+    white-space: nowrap;
+}
+
+.light .session-duration {
+    color: #047857;
+}
+
+
+/* ===================================
+   MOBILE RESPONSIVENESS
+=================================== */
+
+@media (max-width: 800px) {
+
+    .focus-stats {
+        gap: 12px;
+    }
+
+    .focus-stats .card {
+        padding: 16px;
+    }
+
+    .focus-stats .card h2 {
+        font-size: 23px;
+    }
+
+    .focus-stats .card p {
+        font-size: 12px;
+    }
+
+    .focus-room {
+        padding: 70px 18px 35px;
+
+        min-height: 550px;
+
+        gap: 25px;
+    }
+
+    .focus-toolbar {
+        top: 15px;
+        right: 15px;
+    }
+
+}
+
+@media (max-width: 520px) {
+
+    .focus-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .focus-stats .card:last-child {
+        grid-column: 1 / -1;
+    }
+
+    .focus-modes button {
+        padding: 11px 12px;
+
+        font-size: 12px;
+    }
+
+    .focus-ring {
+        width: min(265px, 72vw);
+    }
+
+    .focus-ring-inner h2 {
+        font-size: 46px;
+    }
+
+    .focus-start {
+        min-width: 150px;
+
+        padding: 16px 22px;
+
+        font-size: 15px;
+    }
+
+    .session-row {
+        gap: 10px;
+    }
+
+    .session-info h3 {
+        font-size: 14px;
+    }
+
+}

@@ -1,0 +1,9 @@
+**/node_modules
+**/.env*
+**/*.log
+**/*.pem
+**/*.bak
+**/dist
+.git
+.railway
+/backend/public/
